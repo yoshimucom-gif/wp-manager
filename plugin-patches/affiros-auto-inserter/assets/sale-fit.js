@@ -27,7 +27,10 @@
         if (icon) { icon.style.width = ''; icon.style.height = ''; icon.style.fontSize = ''; }
 
         var cw = el.clientWidth;
-        if (!cw || el.scrollWidth <= cw) return;
+        // レイアウト確定前 (幅がほぼ0) に測ると縮めた結果が固定されてしまう。
+        // 現実にあり得ない狭さのときは既定のまま何もしない (確定後にResizeObserverが再実行する)
+        if (cw < 60) return;
+        if (el.scrollWidth <= cw) return;
 
         // 段階1: フォントとアイコンを比率で縮小 (下限9px)
         var base = parseFloat(window.getComputedStyle(el).fontSize) || 11.5;
@@ -55,10 +58,26 @@
         timer = setTimeout(fitAll, 150);
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', fitAll);
-    } else {
+    // コンテナの幅が変わるたびに再フィット (読み込み途中の細い幅で測った結果が
+    // 固定される事故を防ぐ。テーマの遅延レイアウト・アコーディオン等にも追従)
+    function observeAll() {
+        if (!('ResizeObserver' in window)) return;
+        var ro = new ResizeObserver(fitSoon);
+        var els = document.querySelectorAll('.affiros-ai-sale');
+        for (var i = 0; i < els.length; i++) {
+            ro.observe(els[i].parentElement || els[i]);
+        }
+    }
+
+    function init() {
         fitAll();
+        observeAll();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
     }
     window.addEventListener('load', fitAll);      // Webフォント適用後の実寸で再計算
     window.addEventListener('resize', fitSoon);

@@ -1977,6 +1977,16 @@ tr.row-completed:hover > td { background: rgba(26,127,55,0.08); }
         <div style="max-width:780px">
 
           <div class="settings-section">
+            <div class="section-header">// v1.9.66 / auto-inserter v0.21.9 (2026-11-29) — 自動フィットがレイアウト確定前に縮めてしまうのを修正</div>
+            <ul style="margin:8px 0 0 18px;font-size:13px;line-height:2;color:var(--text)">
+              <li><strong>指摘</strong>: 2カラムボタンの上のマイクロコピーが小さく・位置ずれして見える (socks-labグランズレメディで実測)。</li>
+              <li><strong>原因</strong>: sale-fit.js がページ読み込み途中 (コンテナ幅が確定する前の細い状態) に測ってしまい、9pxに縮めた結果が固定されていた。幅確定後に再計算すれば中央・適正サイズに戻ることを実測で確認。</li>
+              <li><strong>修正</strong>: ①ResizeObserverでコンテナ幅の変化に追従して再フィット ②幅60px未満 (未レイアウト) のときは触らず既定のまま待つ。</li>
+              <li><strong>バージョン同期</strong>: auto-inserter 0.21.8 → 0.21.9 / <code>APP_VERSION</code> 1.9.65 → 1.9.66。</li>
+            </ul>
+          </div>
+
+          <div class="settings-section">
             <div class="section-header">// v1.9.65 / auto-inserter v0.21.8 (2026-11-28) — REST から挿入を動かす口を追加</div>
             <ul style="margin:8px 0 0 18px;font-size:13px;line-height:2;color:var(--text)">
               <li><strong>指示</strong>: 物販の記事にオートインサーターを使う（給湯器ドック）。</li>
