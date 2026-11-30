@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Re:Diver ヘルパー
  * Description: 通常のREST APIでは触れないWordPress/テーマの設定を、スクリプトから読み書きできるようにする構築補助プラグイン。テーマ側の不具合の回避（外部リンクアイコンの豆腐）も含む。カテゴリー画像などのタームメタ、記事幅などの投稿メタ、カスタマイザー（theme_mod / オプション）に対応。キー名を発見する調査用エンドポイント付き。全て管理者権限必須。
- * Version: 1.12.0
+ * Version: 1.13.0
  * Author: Keys
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('RDH_VERSION', '1.12.0');
+define('RDH_VERSION', '1.13.0');
 
 // 自動更新通知（GitHub 直配信のメタJSONを定期チェック）
 require_once __DIR__ . '/includes/plugin-updater.php';
@@ -39,6 +39,7 @@ require_once __DIR__ . '/includes/indexnow.php';
 require_once __DIR__ . '/includes/amazon-tag.php';
 require_once __DIR__ . '/includes/fix-toc-icon.php';
 require_once __DIR__ . '/includes/post-modified.php';
+require_once __DIR__ . '/includes/title-site-name.php';
 
 /**
  * 新版の即時適用（1.4.0）: POST /wp-json/rdh/v1/selfupdate
@@ -176,6 +177,7 @@ add_action('rest_api_init', function () {
                     'AmazonトラッキングIDの置換（更新日は動かさない）' => "POST {$base}/amazon-tag  {\"from\":\"old-22\",\"to\":\"new-22\",\"dry_run\":true}",
                     '更新日だけを戻す（本文は触らない）' => "POST {$base}/post-modified  {\"items\":[{\"id\":123,\"modified\":\"2026-10-07T09:00:00\"}],\"dry_run\":true}",
                     '著者アバターの差し替え'           => "POST {$base}/option/rdh_avatar_map  {\"value\":{\"<user_id>\":<attachment_id>}}",
+                    '記事のタイトルからサイト名を外す' => "POST {$base}/option/rdh_title_site_name  {\"value\":\"off\"}（投稿タイプ指定は {\"value\":{\"post\":\"off\",\"page\":\"off\"}}）",
                 ],
                 'params' => [
                     'dry_run'     => '書かずに before と would_be だけ返す。一括更新の前には必ず通す。',
@@ -188,6 +190,7 @@ add_action('rest_api_init', function () {
                     '記事ごとのnoindexが出ない' => '編集画面のSEO設定（投稿メタ diver_single_seo の valid と robots.noindex / nofollow）が <meta name="robots"> に出ないため、wp_robots で同じ値を足す（1.4.0）。無効化するフィルタ名は rdh_single_robots_fix。',
                     'CF7フォームが既定の見た目' => 'option rdh_cf7_style を 1 にすると、Contact Form 7 の入力欄・送信ボタン・結果表示をサイトの配色（--rd--c--accent）で整える（1.4.0・既定はオフ）。本文に <span class="rdh-req">必須</span> / <span class="rdh-opt">任意</span> を置くとラベル横の札になる。',
                     'アバターがGravatarになる' => 'option rdh_avatar_map に「ユーザーID: 添付ファイルID」を入れると、サイト内のアバターをメディアライブラリの画像に差し替える（1.3.0）。Gravatarへの登録は不要。無効化するフィルタ名は rdh_avatar_override。',
+                    '記事タイトルが検索結果で尻切れる' => 'WPが <title> の末尾に付けるサイト名のぶん、検索結果の見出し（約32字相当）から溢れる。option rdh_title_site_name を "off" にすると、単一記事のタイトルからサイト名と区切りを外す（1.13.0・既定はオフ）。トップ・一覧・カテゴリは対象外。投稿タイプを選ぶときは {"post":"off","page":"off"} の形。ke-ys.co.jp では318本中237本（75%）が溢れていた。無効化するフィルタ名は rdh_title_site_name_fix。',
                 ],
                 'notes' => [
                     '配色・見出しの色・メインビジュアル・記事幅などのキー名が分からないときは GET /diver-keys を見る。現在値と書き方が一緒に返る。',

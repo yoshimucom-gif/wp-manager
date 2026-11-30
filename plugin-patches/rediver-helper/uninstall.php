@@ -9,6 +9,7 @@
 if (!defined('WP_UNINSTALL_PLUGIN')) exit;
 
 delete_option('rdh_backups');
+delete_option('rdh_title_site_name');
 
 // 更新チェッカーの transient（キー名は plugin_basename の md5）
 $rdh_hash = md5('rediver-helper/rediver-helper.php');
