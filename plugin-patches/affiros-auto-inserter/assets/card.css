@@ -271,7 +271,8 @@
   gap: 10px 14px !important; margin: 22px auto !important; align-items: end !important; }
 /* 0.21.5: 左右を auto に（0 で固定するとテーマが本文の要素を中央に置く余白を打ち消し、ボタン列だけ左に寄っていた） */
 .affiros-ai-btncol { display: flex !important; flex-direction: column !important; min-width: 0; }
-.affiros-ai-btnrow .affiros-ai-sale { margin: 0 0 -3px !important; }
+/* 0.21.10: -3px だと btncol に gap が無いぶん＼／がボタン上端に3pxめり込む → カードと同じ3px空ける */
+.affiros-ai-btnrow .affiros-ai-sale { margin: 0 0 3px !important; }
 .affiros-ai-btnrow .affiros-ai-btn { font-size: 15px !important; padding: 14px 12px !important; }
 @media (max-width: 599px) {
   .affiros-ai-btnrow { grid-template-columns: 1fr; gap: 8px; }
