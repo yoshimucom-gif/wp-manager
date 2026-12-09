@@ -243,4 +243,4 @@ add_filter( 'wp_robots', function ( $robots ) {
 		unset( $robots['max-image-preview'] );
 	}
 	return $robots;
-}, 20 );
+}, 1000 );

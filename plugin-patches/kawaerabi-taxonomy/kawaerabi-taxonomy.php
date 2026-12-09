@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 革えらび 掛け算タクソノミー
  * Description: 革えらびの掛け算の軸（革・形・色・性別・年代/相手・用途・仕様）をカスタムタクソノミーとして登録する。記事が少ない一覧ページは検索に出さない（noindex）。一覧ページに見出し・説明文・meta description・OGP画像を出す。トップ等に置ける掛け算の絞り込み（[kawaerabi_finder]）。
- * Version:     1.3.0
+ * Version:     1.3.1
  * Author:      Keys
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KAWAERABI_TAX_VERSION', '1.3.0' );
+define( 'KAWAERABI_TAX_VERSION', '1.3.1' );
 // 一覧ページを検索に出す最小の記事数（これ未満は noindex,follow）
 define( 'KAWAERABI_TAX_MIN_INDEX', 3 );
 
@@ -79,6 +79,7 @@ register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
 /**
  * 記事が少ない一覧ページは検索に出さない。中身の薄いページを量産しないため。
  */
+// 999: 後から noindex が外れる（どこかの wp_robots フィルタ）ので、最後に当てる（2026-12-09 実測: 記事1本の一覧が follow だけで出ていた）
 add_filter( 'wp_robots', function ( $robots ) {
 	if ( ! is_tax( array_keys( kawaerabi_tax_axes() ) ) ) {
 		return $robots;
@@ -90,7 +91,7 @@ add_filter( 'wp_robots', function ( $robots ) {
 		unset( $robots['max-image-preview'] );
 	}
 	return $robots;
-} );
+}, 999 );
 
 /**
  * サイトマップ（WP標準）からも、記事が少ない一覧ページを外す。

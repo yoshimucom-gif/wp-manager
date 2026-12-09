@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 真珠の栞 掛け算タクソノミー
  * Description: 真珠の栞の掛け算の軸（真珠の種類・品目・場面・贈る相手/年代・珠の大きさ・色・地金/金具・デザイン）をカスタムタクソノミーとして登録する。記事が少ない一覧ページは検索に出さない（noindex）。一覧ページに見出し・説明文・meta description・OGP画像を出す。トップ等に置ける掛け算の絞り込み（[shinju_finder]）。
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      Keys
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SHINJU_TAX_VERSION', '1.0.0' );
+define( 'SHINJU_TAX_VERSION', '1.0.1' );
 // 一覧ページを検索に出す最小の記事数（これ未満は noindex,follow）
 define( 'SHINJU_TAX_MIN_INDEX', 3 );
 
@@ -80,6 +80,7 @@ register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
 /**
  * 記事が少ない一覧ページは検索に出さない。中身の薄いページを量産しないため。
  */
+// 999: 後から noindex が外れる（どこかの wp_robots フィルタ）ので、最後に当てる（2026-12-09 実測: 記事1本の一覧が follow だけで出ていた）
 add_filter( 'wp_robots', function ( $robots ) {
 	if ( ! is_tax( array_keys( shinju_tax_axes() ) ) ) {
 		return $robots;
@@ -91,7 +92,7 @@ add_filter( 'wp_robots', function ( $robots ) {
 		unset( $robots['max-image-preview'] );
 	}
 	return $robots;
-} );
+}, 999 );
 
 /**
  * サイトマップ（WP標準）からも、記事が少ない一覧ページを外す。

@@ -6484,14 +6484,14 @@ PLUGIN_DOWNLOADS = {
         'version': '1.0.1',
     },
     'kawaerabi-taxonomy': {
-        'file': 'kawaerabi-taxonomy-1.3.0.zip',
+        'file': 'kawaerabi-taxonomy-1.3.1.zip',
         'name': '革えらび 掛け算タクソノミー',
-        'version': '1.3.0',
+        'version': '1.3.1',
     },
     'shinju-taxonomy': {
-        'file': 'shinju-taxonomy-1.0.0.zip',
+        'file': 'shinju-taxonomy-1.0.1.zip',
         'name': '真珠の栞 掛け算タクソノミー',
-        'version': '1.0.0',
+        'version': '1.0.1',
     },
     'cat-eyecatch': {
         'file': 'affiros-cat-eyecatch-1.0.1.zip',
