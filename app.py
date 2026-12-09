@@ -6488,6 +6488,11 @@ PLUGIN_DOWNLOADS = {
         'name': '革えらび 掛け算タクソノミー',
         'version': '1.3.0',
     },
+    'shinju-taxonomy': {
+        'file': 'shinju-taxonomy-1.0.0.zip',
+        'name': '真珠の栞 掛け算タクソノミー',
+        'version': '1.0.0',
+    },
     'cat-eyecatch': {
         'file': 'affiros-cat-eyecatch-1.0.1.zip',
         'name': 'Affiros カテゴリーアイキャッチ',
@@ -6626,6 +6631,13 @@ PLUGIN_UPDATE_META = {
     },
     'kawaerabi-taxonomy': {
         'plugin_basename': 'kawaerabi-taxonomy/kawaerabi-taxonomy.php',
+        'tested':   '6.7',
+        'requires': '6.0',
+        'requires_php': '7.4',
+        'author':   'Keys',
+    },
+    'shinju-taxonomy': {
+        'plugin_basename': 'shinju-taxonomy/shinju-taxonomy.php',
         'tested':   '6.7',
         'requires': '6.0',
         'requires_php': '7.4',
