@@ -2,7 +2,7 @@
 /**
  * Plugin Name: スーツケースえらび 掛け算タクソノミー
  * Description: スーツケースえらびの掛け算の軸（サイズ・泊数・行き先/場面・使う人・用途・色・デザイン・開き方・素材・機能・こだわり）をカスタムタクソノミーとして登録する。記事が少ない一覧ページは検索に出さない（noindex）。一覧ページに見出し・説明文・meta description・OGP画像を出す。掛け算の絞り込み（[suitcase_finder]）。
- * Version:     1.0.0
+ * Version:     1.1.0
  * Author:      Keys
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -12,12 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SUITCASE_TAX_VERSION', '1.0.0' );
+define( 'SUITCASE_TAX_VERSION', '1.1.0' );
 // 一覧ページを検索に出す最小の記事数（これ未満は noindex,follow）
 define( 'SUITCASE_TAX_MIN_INDEX', 3 );
 
 require_once __DIR__ . '/includes/plugin-updater.php';
 require_once __DIR__ . '/includes/finder.php';
+require_once __DIR__ . '/includes/size-check.php';
 add_action( 'init', function () {
 	new Suitcase_Plugin_Updater(
 		__FILE__,

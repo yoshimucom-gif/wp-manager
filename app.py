@@ -6488,6 +6488,11 @@ PLUGIN_DOWNLOADS = {
         'name': '革えらび 掛け算タクソノミー',
         'version': '1.3.1',
     },
+    'suitcase-taxonomy': {
+        'file': 'suitcase-taxonomy-1.1.0.zip',
+        'name': 'スーツケースえらび 掛け算タクソノミー',
+        'version': '1.1.0',
+    },
     'shinju-taxonomy': {
         'file': 'shinju-taxonomy-1.0.1.zip',
         'name': '真珠の栞 掛け算タクソノミー',
@@ -6628,6 +6633,13 @@ PLUGIN_UPDATE_META = {
         'requires': '5.8',
         'requires_php': '7.4',
         'author':   'Affiros',
+    },
+    'suitcase-taxonomy': {
+        'plugin_basename': 'suitcase-taxonomy/suitcase-taxonomy.php',
+        'tested':   '6.7',
+        'requires': '6.0',
+        'requires_php': '7.4',
+        'author':   'Keys',
     },
     'kawaerabi-taxonomy': {
         'plugin_basename': 'kawaerabi-taxonomy/kawaerabi-taxonomy.php',

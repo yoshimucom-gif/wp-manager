@@ -26,6 +26,7 @@ FILES = [
     'suitcase-taxonomy.php',
     'includes/plugin-updater.php',
     'includes/finder.php',
+    'includes/size-check.php',
 ]
 
 
