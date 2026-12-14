@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Re:Diver ヘルパー
  * Description: 通常のREST APIでは触れないWordPress/テーマの設定を、スクリプトから読み書きできるようにする構築補助プラグイン。テーマ側の不具合の回避（外部リンクアイコンの豆腐）も含む。カテゴリー画像などのタームメタ、記事幅などの投稿メタ、カスタマイザー（theme_mod / オプション）に対応。キー名を発見する調査用エンドポイント付き。全て管理者権限必須。
- * Version: 1.14.0
+ * Version: 1.14.1
  * Author: Keys
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('RDH_VERSION', '1.14.0');
+define('RDH_VERSION', '1.14.1');
 
 // 自動更新通知（GitHub 直配信のメタJSONを定期チェック）
 require_once __DIR__ . '/includes/plugin-updater.php';
@@ -102,6 +102,18 @@ add_action('rest_api_init', function () {
             $before_ver = $all[$base]['Version'] ?? '';
             foreach (['affiros_updater_', 'rdh_updater_', 'rdh_updater_fail_'] as $p) {
                 delete_transient($p . md5($base));
+            }
+            // 自前アップデーターは「接頭辞 + md5(プラグイン名)」でupdate.jsonを30分ほど持つ。
+            // 接頭辞はプラグインごとに違う（fss_satei_updater_ など）ので、末尾のmd5で総当たりに消す。
+            // これを消さないと、直したばかりの版を取りに行かず「配信版との差がない」と答えてしまう。
+            global $wpdb;
+            $like = '%' . $wpdb->esc_like(md5($base));
+            $names = $wpdb->get_col($wpdb->prepare(
+                "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s AND option_name LIKE %s",
+                '_transient_%', $like
+            ));
+            foreach ((array) $names as $name) {
+                delete_transient(preg_replace('/^_transient_(timeout_)?/', '', $name));
             }
             delete_site_transient('update_plugins');
             wp_update_plugins();
