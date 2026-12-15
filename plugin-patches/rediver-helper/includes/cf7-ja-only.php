@@ -21,6 +21,17 @@
 
 if (!defined('ABSPATH')) exit;
 
+/*
+ * 🚨 \p{Hiragana} / \p{Katakana} は使わない（1.15.1）。
+ * 新しい PCRE2 は文字種を Script_Extensions で判定するため、「。」「、」「，」「・」まで
+ * かなに数える。句読点だけ持つ中国語の文が通ってしまった（2026-12-16 本番で実測）。
+ * 範囲を直接書く。
+ */
+// ひらがな・カタカナ（長音「ー」含む）・半角カナ
+define('RDH_CF7_KANA_RE', '/[\x{3041}-\x{3096}\x{30A1}-\x{30FA}\x{30FC}\x{FF66}-\x{FF9D}]/u');
+// かな＋漢字（CJK統合漢字・拡張A・互換・々）
+define('RDH_CF7_JA_RE', '/[\x{3041}-\x{3096}\x{30A1}-\x{30FA}\x{30FC}\x{FF66}-\x{FF9D}\x{3400}-\x{4DBF}\x{4E00}-\x{9FFF}\x{F900}-\x{FAFF}\x{3005}]/u');
+
 function rdh_cf7_ja_only_msg() {
     $m = trim((string) get_option('rdh_cf7_ja_only_msg', ''));
     return $m !== '' ? $m : '日本語でご記入ください。';
@@ -40,7 +51,7 @@ function rdh_cf7_ja_only_textarea($result, $tag) {
     if (!rdh_flag_on(get_option('rdh_cf7_ja_only', ''))) return $result;
     $v = rdh_cf7_ja_value($tag);
     if ($v === '') return $result;
-    if (!preg_match('/[\p{Hiragana}\p{Katakana}]/u', $v)) {
+    if (!preg_match(RDH_CF7_KANA_RE, $v)) {
         $result->invalidate($tag, rdh_cf7_ja_only_msg());
     }
     return $result;
@@ -53,7 +64,7 @@ function rdh_cf7_ja_only_name($result, $tag) {
     if (!is_object($tag) || stripos($tag->name, 'name') === false) return $result;
     $v = rdh_cf7_ja_value($tag);
     if ($v === '') return $result;
-    if (!preg_match('/[\p{Han}\p{Hiragana}\p{Katakana}]/u', $v)) {
+    if (!preg_match(RDH_CF7_JA_RE, $v)) {
         $result->invalidate($tag, rdh_cf7_ja_only_msg());
     }
     return $result;
