@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Re:Diver ヘルパー
  * Description: 通常のREST APIでは触れないWordPress/テーマの設定を、スクリプトから読み書きできるようにする構築補助プラグイン。テーマ側の不具合の回避（外部リンクアイコンの豆腐）も含む。カテゴリー画像などのタームメタ、記事幅などの投稿メタ、カスタマイザー（theme_mod / オプション）に対応。キー名を発見する調査用エンドポイント付き。全て管理者権限必須。
- * Version: 1.15.1
+ * Version: 1.16.0
  * Author: Keys
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('RDH_VERSION', '1.15.1');
+define('RDH_VERSION', '1.16.0');
 
 // 自動更新通知（GitHub 直配信のメタJSONを定期チェック）
 require_once __DIR__ . '/includes/plugin-updater.php';
@@ -42,6 +42,7 @@ require_once __DIR__ . '/includes/theme-update.php';
 require_once __DIR__ . '/includes/fix-toc-icon.php';
 require_once __DIR__ . '/includes/post-modified.php';
 require_once __DIR__ . '/includes/title-site-name.php';
+require_once __DIR__ . '/includes/fix-heading-wrap.php';
 
 /**
  * 新版の即時適用（1.4.0）: POST /wp-json/rdh/v1/selfupdate
@@ -188,6 +189,7 @@ add_action('rest_api_init', function () {
                     'CF7で日本語の送信だけ受け付ける' => "POST {$base}/option/rdh_cf7_ja_only  {\"value\":\"1\"}",
                     'ads.txt の配信'                   => "POST {$base}/option/rdh_ads_txt  {\"value\":\"google.com, pub-..., DIRECT, f08c47fec0942fa0\"}",
                     'サイト所有確認の<meta>'           => "POST {$base}/option/rdh_head_meta  {\"value\":{\"p:domain_verify\":\"...\"},\"merge\":true}",
+                    '見出しの変な改行を戻す'           => "POST {$base}/option/rdh_heading_wrap  {\"value\":\"balance\"}（既定は外す側。テーマ0.7.3のtext-wrap:balanceを打ち消す）",
                     'IndexNow（Bingへの更新通知）の状態とログ' => "GET  {$base}/indexnow",
                     'IndexNowで今すぐ送る'             => "POST {$base}/indexnow  {\"urls\":[...]} または {\"all\":true}（dry_run可）",
                     'AmazonトラッキングIDの置換（更新日は動かさない）' => "POST {$base}/amazon-tag  {\"from\":\"old-22\",\"to\":\"new-22\",\"dry_run\":true}",

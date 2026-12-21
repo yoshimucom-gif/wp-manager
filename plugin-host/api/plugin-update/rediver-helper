@@ -2,14 +2,14 @@
   "name": "Re:Diver ヘルパー",
   "slug": "rediver-helper",
   "plugin": "rediver-helper/rediver-helper.php",
-  "version": "1.15.1",
+  "version": "1.16.0",
   "tested": "6.6",
   "requires": "5.8",
   "requires_php": "7.4",
   "author": "Keys",
-  "download_url": "https://raw.githubusercontent.com/yoshimucom-gif/wp-manager/main/plugin-downloads/rediver-helper-1.15.1.zip",
+  "download_url": "https://raw.githubusercontent.com/yoshimucom-gif/wp-manager/main/plugin-downloads/rediver-helper-1.16.0.zip",
   "sections": {
     "description": "Re:Diver ヘルパー 本体。GitHub から自動更新します。",
-    "changelog": "1.15.1 — 日本語だけ受け付ける判定で、句読点（。，）だけを持つ中国語の送信が通っていたのを直した。新しいPCRE2が \\p{Katakana} を Script_Extensions で判定し句読点までかなに数えるため、文字の範囲を直接指定した。 / 1.15.0 — Contact Form 7 で日本語の送信だけを受け付ける機能を追加。option rdh_cf7_ja_only を 1 にしたサイトだけ効く（既定はオフ）。お問い合わせ内容にひらがな・カタカナが無い送信と、名前の欄に漢字・かなが無い送信を入力エラーで止め、メールを送らない。 / 1.14.1 — plugin-update が「配信版との差がない」と誤って返していたのを直した。自前の更新チェックは「接頭辞＋md5(プラグイン名)」で update.json を 30分ほど持つが、接頭辞がプラグインごとに違うため affiros_ / rdh_ 以外（fss_satei_updater_ など）を消せていなかった。末尾の md5 で総当たりに消すようにし、直したばかりの版をその場で入れられるようにした。 / 1.14.0 — 親テーマ re:Diver をその場で更新する POST /rdh/v1/theme-update を追加（dry_run 可）。re:Diver は更新確認を管理画面でしか組み立てないため、管理画面の「更新」画面と同じ条件でテーマ自身の更新確認を一度だけ起こし、親テーマだけを更新する。子テーマには触らない。 / 1.13.0 — 記事ページの <title> の末尾に付くサイト名を外す機能を追加。option rdh_title_site_name を \"off\" にしたサイトだけ効く（既定はオフ）。検索結果に出る見出しの幅はおおむね32字相当で、サイト名のぶんが溢れると尻切れになる。ke-ys.co.jp では「 - Keys株式会社」の7.5字で318本中237本（75%）が溢れていた（記事タイトル自体が超過していたのは1本だけ）。外すのは単一ページのときだけで、トップ・一覧・カテゴリは触らない。投稿タイプを選ぶときは {\"post\":\"off\",\"page\":\"off\"} の形。記事本文・DBには触らない。止めるときは add_filter('rdh_title_site_name_fix', '__return_false')。 / 1.12.0 — 記事の更新日（post_modified）だけを指定の日時に戻す POST /rdh/v1/post-modified を追加。 / 1.11.0 — 目次に出るアイコンの豆腐（□）を直した。 / 1.10.0 — 本文のAmazonトラッキングIDを更新日を動かさずに置き換える POST /rdh/v1/amazon-tag を追加。"
+    "changelog": "1.16.0 — re:Diver 0.7.3 で入った見出しの text-wrap:balance を打ち消す。balance は2行以上のとき各行の長さを揃えるため、日本語の見出しでは1行目にまだ入る幅が残っているのに改行し、意図的に改行したように見える。0.7.3 に上げたサイトだけで起きる（0.7.2 には has-natural-linebreak が無い）。既定で外す。テーマのままにしたいときは option rdh_heading_wrap を \"balance\" に。止めるときは add_filter('rdh_heading_wrap_fix', '__return_false')。 / 1.15.1 — 日本語だけ受け付ける判定で、句読点（。，）だけを持つ中国語の送信が通っていたのを直した。新しいPCRE2が \\p{Katakana} を Script_Extensions で判定し句読点までかなに数えるため、文字の範囲を直接指定した。 / 1.15.0 — Contact Form 7 で日本語の送信だけを受け付ける機能を追加。option rdh_cf7_ja_only を 1 にしたサイトだけ効く（既定はオフ）。お問い合わせ内容にひらがな・カタカナが無い送信と、名前の欄に漢字・かなが無い送信を入力エラーで止め、メールを送らない。 / 1.14.1 — plugin-update が「配信版との差がない」と誤って返していたのを直した。自前の更新チェックは「接頭辞＋md5(プラグイン名)」で update.json を 30分ほど持つが、接頭辞がプラグインごとに違うため affiros_ / rdh_ 以外（fss_satei_updater_ など）を消せていなかった。末尾の md5 で総当たりに消すようにし、直したばかりの版をその場で入れられるようにした。 / 1.14.0 — 親テーマ re:Diver をその場で更新する POST /rdh/v1/theme-update を追加（dry_run 可）。re:Diver は更新確認を管理画面でしか組み立てないため、管理画面の「更新」画面と同じ条件でテーマ自身の更新確認を一度だけ起こし、親テーマだけを更新する。子テーマには触らない。 / 1.13.0 — 記事ページの <title> の末尾に付くサイト名を外す機能を追加。option rdh_title_site_name を \"off\" にしたサイトだけ効く（既定はオフ）。検索結果に出る見出しの幅はおおむね32字相当で、サイト名のぶんが溢れると尻切れになる。ke-ys.co.jp では「 - Keys株式会社」の7.5字で318本中237本（75%）が溢れていた（記事タイトル自体が超過していたのは1本だけ）。外すのは単一ページのときだけで、トップ・一覧・カテゴリは触らない。投稿タイプを選ぶときは {\"post\":\"off\",\"page\":\"off\"} の形。記事本文・DBには触らない。止めるときは add_filter('rdh_title_site_name_fix', '__return_false')。 / 1.12.0 — 記事の更新日（post_modified）だけを指定の日時に戻す POST /rdh/v1/post-modified を追加。 / 1.11.0 — 目次に出るアイコンの豆腐（□）を直した。 / 1.10.0 — 本文のAmazonトラッキングIDを更新日を動かさずに置き換える POST /rdh/v1/amazon-tag を追加。"
   }
 }

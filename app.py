@@ -6514,7 +6514,7 @@ PLUGIN_DOWNLOADS = {
         'version': '1.5.1',
     },
     'rediver-helper': {
-        'file': 'rediver-helper-1.15.1.zip',
+        'file': 'rediver-helper-1.16.0.zip',
         'name': 'Re:Diver ヘルパー',
         'version': '1.15.1',
     },
