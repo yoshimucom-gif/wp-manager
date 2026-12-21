@@ -6488,6 +6488,11 @@ PLUGIN_DOWNLOADS = {
         'name': '革えらび 掛け算タクソノミー',
         'version': '1.3.1',
     },
+    'anzen-taxonomy': {
+        'file': 'anzen-taxonomy-1.0.0.zip',
+        'name': '安全靴ノート 掛け算タクソノミー',
+        'version': '1.0.0',
+    },
     'suitcase-taxonomy': {
         'file': 'suitcase-taxonomy-1.1.0.zip',
         'name': 'スーツケースえらび 掛け算タクソノミー',
@@ -6633,6 +6638,13 @@ PLUGIN_UPDATE_META = {
         'requires': '5.8',
         'requires_php': '7.4',
         'author':   'Affiros',
+    },
+    'anzen-taxonomy': {
+        'plugin_basename': 'anzen-taxonomy/anzen-taxonomy.php',
+        'tested':   '6.7',
+        'requires': '6.0',
+        'requires_php': '7.4',
+        'author':   'Keys',
     },
     'suitcase-taxonomy': {
         'plugin_basename': 'suitcase-taxonomy/suitcase-taxonomy.php',

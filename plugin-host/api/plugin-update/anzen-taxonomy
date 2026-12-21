@@ -1,0 +1,15 @@
+{
+  "name": "安全靴ノート 掛け算タクソノミー",
+  "slug": "anzen-taxonomy",
+  "plugin": "anzen-taxonomy/anzen-taxonomy.php",
+  "version": "1.0.0",
+  "tested": "6.7",
+  "requires": "6.0",
+  "requires_php": "7.4",
+  "author": "Keys",
+  "download_url": "https://raw.githubusercontent.com/yoshimucom-gif/wp-manager/main/plugin-downloads/anzen-taxonomy-1.0.0.zip",
+  "sections": {
+    "description": "安全靴ノート 掛け算タクソノミー 本体。GitHub から自動更新します。",
+    "changelog": "最新バージョン 1.0.0"
+  }
+}
