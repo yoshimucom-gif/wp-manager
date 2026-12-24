@@ -6464,9 +6464,9 @@ PLUGIN_DOWNLOADS = {
         'version': '1.1.6',
     },
     'auto-inserter': {
-        'file': 'affiros-auto-inserter-0.22.0.zip',
+        'file': 'affiros-auto-inserter-0.23.0.zip',
         'name': 'Affiros オートインサーター',
-        'version': '0.22.0',
+        'version': '0.23.0',
     },
     'decoration-formatter': {
         'file': 'decoration-formatter-1.0.31.zip',

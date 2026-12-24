@@ -331,6 +331,8 @@ function affiros_ai_render_settings_page() {
                 </tr>
             </table>
 
+            <?php affiros_ai_float_settings_fields(); ?>
+
             <?php submit_button(); ?>
         </form>
 

@@ -1,0 +1,23 @@
+/* 見出し連動の追従CTA (v0.23.0)。1023px以下=画面下の固定バー／1024px以上=右下カード */
+#affiros-ai-float{position:fixed;left:0;right:0;bottom:0;z-index:900;box-sizing:border-box;display:flex;gap:10px;align-items:center;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border:0;border-top:3px solid #333;border-top-color:rgb(var(--rd--c--secondary,51 51 51));box-shadow:0 -3px 14px rgba(0,0,0,.16);font-family:inherit;transform:translateY(140%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
+#affiros-ai-float.is-show{transform:none;visibility:visible;transition:transform .3s ease,visibility 0s}
+#affiros-ai-float img{flex:0 0 52px;width:52px;height:60px;margin:0;object-fit:contain}
+#affiros-ai-float .aaf-body{flex:1;min-width:0}
+#affiros-ai-float .aaf-name{margin:0 0 5px;padding:0 28px 0 0;font-size:12px;font-weight:700;line-height:1.4;color:#222;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;word-break:break-all}
+#affiros-ai-float .aaf-btns{display:flex;gap:6px}
+#affiros-ai-float .aaf-btn{flex:1 1 0;min-width:0;box-sizing:border-box;padding:10px 4px;border-radius:5px;background:#ff9900;color:#fff !important;font-size:14px;font-weight:700;line-height:20px;letter-spacing:0;text-align:center;text-decoration:none !important;white-space:nowrap}
+#affiros-ai-float .aaf-btn:hover{opacity:.85}
+#affiros-ai-float .aaf-rakuten{background:#bf0000}
+#affiros-ai-float .aaf-btn[hidden],#affiros-ai-float img[hidden]{display:none}
+#affiros-ai-float .aaf-x{position:absolute;top:2px;right:4px;width:30px;height:28px;margin:0;padding:0;border:0;background:transparent;color:#666;font-size:18px;line-height:28px;cursor:pointer}
+/* ページ上部へ戻るボタンをバーの上へ逃がす */
+body.affiros-ai-float-on .js-scroll-to-top{margin-bottom:92px}
+@media (min-width:1024px){
+#affiros-ai-float{left:auto;right:16px;bottom:16px;width:336px;padding:10px 12px;border:1px solid #ddd;border-top:3px solid #333;border-top-color:rgb(var(--rd--c--secondary,51 51 51));border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#affiros-ai-float img{flex-basis:64px;width:64px;height:64px}
+#affiros-ai-float .aaf-name{-webkit-line-clamp:2;margin-bottom:6px;padding-right:20px;font-size:13px}
+#affiros-ai-float .aaf-btn{padding:8px 2px;font-size:13px}
+body.affiros-ai-float-on .js-scroll-to-top{margin-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){#affiros-ai-float{transition:none}}
+@media print{#affiros-ai-float{display:none}}
