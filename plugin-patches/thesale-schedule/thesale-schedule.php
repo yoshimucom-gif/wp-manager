@@ -2,7 +2,7 @@
 /**
  * Plugin Name: THE SALE セール日程表示
  * Description: トップの「いま開催中のセール」「これから始まるセール」を、セール日程データ（オプション thesale_events）から表示のたびに日本時間で計算して出すショートコード。終わったセールは自動で消え、時点の日付も当日になる。
- * Version:     1.8.9
+ * Version:     1.8.10
  * Author:      Keys
  * Text Domain: thesale-schedule
  */
@@ -715,6 +715,18 @@ function thesale_card( $atts ) {
 }
 
 add_shortcode( 'thesale_card', 'thesale_card' );
+
+/** [thesale_checked slug="..."] 公式の告知を最後に確認した日（1.8.10〜。毎日の確かめ直しが thesale_cards の checked に入れる。日付が無ければ何も出さない） */
+add_shortcode( 'thesale_checked', function ( $atts ) {
+	$a     = shortcode_atts( array( 'slug' => '' ), $atts );
+	$cards = thesale_card_data();
+	$slug  = trim( $a['slug'], '/' );
+	$d     = isset( $cards[ $slug ]['checked'] ) ? (string) $cards[ $slug ]['checked'] : '';
+	if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $d, $m ) ) {
+		return '';
+	}
+	return '<p class="ts-checked" style="font-size:14px;line-height:1.6;color:#5B6274;text-align:right">公式情報の最終確認日：<time datetime="' . esc_attr( $d ) . '">' . (int) $m[1] . '年' . (int) $m[2] . '月' . (int) $m[3] . '日</time></p>';
+} );
 
 /*
  * スマホの下に固定する「公式・Amazon・楽天」の帯（1.7.9〜。2026-10-29 吉村さんのB案・スマホなので矢印なし）
