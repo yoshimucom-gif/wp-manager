@@ -6422,7 +6422,7 @@ def favicon():
 PLUGIN_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plugin-downloads')
 PLUGIN_DOWNLOADS = {
     'thesale-schedule': {'file': 'thesale-schedule-1.8.9.zip', 'name': 'THE SALE セール日程表示', 'version': '1.8.9'},
-    'thesale-brand-items': {'file': 'thesale-brand-items-1.0.7.zip', 'name': 'THE SALE ブランド商品カード', 'version': '1.0.7'},
+    'thesale-brand-items': {'file': 'thesale-brand-items-1.0.8.zip', 'name': 'THE SALE ブランド商品カード', 'version': '1.0.8'},
     'mikata-seminar-feed': {'file': 'mikata-seminar-feed-1.0.0.zip', 'name': 'ミカタセミナー新着', 'version': '1.0.0'},
     'kurabe-db': {'file': 'kurabe-db-1.9.5.zip', 'name': '100均くらべ 比較データ表示', 'version': '1.9.5'},
     'interior-finder': {'file': 'interior-finder-1.1.0.zip', 'name': 'インテリアグッズLab 条件で探す', 'version': '1.1.0'},

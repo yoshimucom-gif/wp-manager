@@ -2,7 +2,7 @@
 /**
  * Plugin Name: THE SALE ブランド商品カード
  * Description: 記事のブランド名（ブランドの記事）または商品名（買い時の記事）で Amazon の商品を引き、在庫のある商品をカードで並べる。Amazon・楽天のボタン付き。記事への自動差し込み・サイドバー（ウィジェット）・ショートコード [thesale_items]（サイドバーは [thesale_items layout="side" n="3"]）。商品は1日1回まとめて取り直して保存する。Affiros オートインサーターとは別管理。
- * Version:     1.0.7
+ * Version:     1.0.8
  * Author:      Keys
  * Text Domain: thesale-brand-items
  */
@@ -349,8 +349,9 @@ function tsbi_css() {
 .tsbi-note{font-size:12px;color:#6B6E66;margin:0 0 16px}
 .tsbi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tsbi-card{background:#fff;border:1px solid #E4E5DE;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.tsbi-img{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;background:#fff}
-.tsbi-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;margin:0!important}
+/* 縦長の画像でも枠は必ず正方形（画像の高さで枠を広げない） */
+.tsbi-img{position:relative;display:block;aspect-ratio:1/1;min-height:0;overflow:hidden;background:#fff}
+.tsbi-img img{position:absolute;top:0;left:0;width:100%!important;height:100%!important;max-width:none;object-fit:contain;margin:0!important}
 .tsbi-title{font-size:13px;line-height:1.55;margin:0!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1;color:#1F221C}
 .tsbi-btns{display:flex;flex-direction:column;gap:6px}
 .tsbi-btn{display:flex;justify-content:center;align-items:center;gap:6px;padding:8px 6px;font-size:13px;font-weight:800;text-decoration:none!important;line-height:1.3}
