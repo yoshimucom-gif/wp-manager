@@ -2,7 +2,7 @@
 /**
  * Plugin Name: THE SALE セール日程表示
  * Description: トップの「いま開催中のセール」「これから始まるセール」を、セール日程データ（オプション thesale_events）から表示のたびに日本時間で計算して出すショートコード。終わったセールは自動で消え、時点の日付も当日になる。
- * Version:     1.8.10
+ * Version:     1.8.11
  * Author:      Keys
  * Text Domain: thesale-schedule
  */
@@ -819,11 +819,15 @@ function thesale_bar_search_html( $slug ) {
 	$d     = $all[ $slug ];
 	$label = isset( $d['label'] ) ? (string) $d['label'] : '';
 	$btns  = array();
+	$of    = ! empty( $d['official'] );   // 公式がある記事は3つ並べるので、文字を短くする（1.8.11〜）
+	if ( $of ) {
+		$btns[] = array( '公式', $d['official'], '#14213D' );
+	}
 	if ( ! empty( $d['amazon'] ) ) {
-		$btns[] = array( 'Amazonで探す', $d['amazon'], '#FF9900' );
+		$btns[] = array( $of ? 'Amazon' : 'Amazonで探す', $d['amazon'], '#FF9900' );
 	}
 	if ( ! empty( $d['rakuten'] ) ) {
-		$btns[] = array( '楽天で探す', $d['rakuten'], '#BF0000' );
+		$btns[] = array( $of ? '楽天' : '楽天で探す', $d['rakuten'], '#BF0000' );
 	}
 	if ( ! $btns ) {
 		return '';
@@ -855,8 +859,8 @@ add_action( 'wp_footer', function () {
 	if ( '' === $bar ) {
 		return;
 	}
-	echo '<style>.ts-bar{display:none}@media (max-width:768px){'
-		. '.ts-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:1px solid #E2E3DC;padding:10px 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:"Noto Sans JP",sans-serif}'
+	// スマホ＝画面の下に固定。PC＝サイドバーの無い記事だけ、右下に縦並びで追従（1.8.11〜。×で閉じると、そのタブの間は出さない）
+	echo '<style>.ts-bar{display:none;box-sizing:border-box;font-family:"Noto Sans JP",sans-serif}.ts-bar-x{display:none}'
 		. '.ts-bar-st{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-width:0}'
 		. '.ts-bar-pill{flex:none;font-size:12px;font-weight:700;padding:3px 9px;line-height:1.4;white-space:nowrap}'
 		. '.ts-bar-live{background:#1F221C;color:#D8F35A}.ts-bar-next{background:#1E6B45;color:#fff}.ts-bar-tbd{background:#EEEFE9;color:#1F221C}'
@@ -865,11 +869,25 @@ add_action( 'wp_footer', function () {
 		. 'a.ts-bar-btn{display:block;text-align:center;white-space:nowrap;font-size:15px;font-weight:700;color:#fff!important;text-decoration:none!important;padding:13px 0;border-radius:8px;line-height:1.3}'
 		. '@keyframes tsBlink{0%,100%{opacity:1}50%{opacity:.25}}.ts-bar .ts-blink{animation:tsBlink 1.1s ease-in-out infinite}'
 		. '@media (prefers-reduced-motion:reduce){.ts-bar .ts-blink{animation:none}}'
-		. '}</style>' . $bar
-		// 帯の高さぶん、本文の最後と「ページ上部に戻る」ボタンを上へずらす（帯で隠れないように）
-		. '<script>(function(){var b=document.querySelector(".ts-bar");if(!b)return;function f(){var mob=window.matchMedia("(max-width:768px)").matches,h=mob?b.offsetHeight:0;document.body.style.paddingBottom=h?h+"px":"";'
+		. '@media (max-width:768px){.ts-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:1px solid #E2E3DC;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}}'
+		. '@media (min-width:1024px){body.l-sidebar-none .ts-bar{display:block;position:fixed;right:14px;bottom:20px;z-index:9990;width:152px;background:#fff;border:1px solid #C9CDD3;border-radius:10px;padding:12px;box-shadow:0 4px 16px rgba(0,0,0,.14);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}'
+		. 'body.l-sidebar-none .ts-bar.ts-on{opacity:1;visibility:visible}'
+		. '.ts-bar .ts-bar-st{display:block;margin-bottom:10px}.ts-bar .ts-bar-pill{display:inline-block}'
+		. '.ts-bar .ts-bar-txt{display:block;margin-top:8px;font-size:13px;line-height:1.5;white-space:normal}'
+		. '.ts-bar .ts-bar-btns{grid-template-columns:1fr!important}.ts-bar a.ts-bar-btn{padding:11px 0}'
+		. '.ts-bar .ts-bar-x{display:block;position:absolute;top:4px;right:4px;width:32px;height:32px;padding:0;border:0;background:none;color:#5B6274;font-size:20px;line-height:32px;cursor:pointer}}'
+		// 画面が狭いPCでは本文の右の余白が96pxほどしかないので、細くして本文に重ねない
+		. '@media (min-width:1024px) and (max-width:1399px){body.l-sidebar-none .ts-bar{width:92px;right:6px;padding:28px 7px 10px}.ts-bar .ts-bar-txt{display:none}.ts-bar .ts-bar-st{text-align:center;margin-bottom:8px}.ts-bar .ts-bar-pill{font-size:11px;padding:3px 6px}'
+		. '.ts-bar .ts-bar-btns{gap:9px;padding:0 3px 3px 0}.ts-bar a.ts-bar-btn{font-size:13px;padding:10px 0;white-space:normal}.ts-bar .ts-bar-x{top:0;right:0;width:28px;height:28px;line-height:28px}}'
+		. '</style>' . $bar
+		// 帯の高さぶん、本文の最後（スマホ）と「ページ上部に戻る」ボタンを上へずらす（帯で隠れないように）
+		. '<script>(function(){var b=document.querySelector(".ts-bar");if(!b)return;var K="tsBarOff",off=false;try{off=sessionStorage.getItem(K)==="1";}catch(e){}'
+		. 'var x=document.createElement("button");x.type="button";x.className="ts-bar-x";x.setAttribute("aria-label","閉じる");x.textContent="×";b.appendChild(x);'
+		. 'function f(){var mob=window.matchMedia("(max-width:768px)").matches,pc=window.matchMedia("(min-width:1024px)").matches&&document.body.classList.contains("l-sidebar-none"),on=pc&&!off&&window.pageYOffset>400;'
+		. 'b.classList.toggle("ts-on",on);document.body.style.paddingBottom=mob?b.offsetHeight+"px":"";var h=mob?b.offsetHeight:(on?b.offsetHeight+8:0);'
 		. 'var t=document.querySelector(".js-scroll-to-top");if(t){var p=t;while(p&&p!==document.body&&getComputedStyle(p).position!=="fixed")p=p.parentElement;if(p&&p!==document.body)p.style.transform=h?"translateY(-"+h+"px)":"";}}'
-		. 'f();window.addEventListener("resize",f);window.addEventListener("load",f);})();</script>';
+		. 'x.addEventListener("click",function(){off=true;try{sessionStorage.setItem(K,"1");}catch(e){}f();});'
+		. 'f();window.addEventListener("resize",f);window.addEventListener("load",f);var q=0;window.addEventListener("scroll",function(){if(!q){q=1;requestAnimationFrame(function(){q=0;f();});}},{passive:true});})();</script>';
 }, 20 );
 
 /*
