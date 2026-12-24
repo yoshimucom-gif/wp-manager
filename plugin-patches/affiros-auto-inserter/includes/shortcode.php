@@ -12,8 +12,10 @@
  *
  * 使い方: 外観 → ウィジェット → サイドバーに「ショートコード」ブロックを置いて
  * [affiros_ai_top] と書くだけ。記事ごとにその記事のキャッシュ済み商品を表示する。
- * 商品データがないページ (固定ページ・アーカイブ・未挿入記事・ランキング記事) では
- * 何も出力しない。
+ * 商品データがないページ (アーカイブ・未挿入の記事やページ・ランキング記事) では
+ * 何も出力しない。固定ページは既定で対象外で、設定「商品を出す固定ページ」で
+ * 名指ししたページに本文へショートコードを書き、管理画面か
+ * REST /affiros-ai/v1/apply で商品を取ったときだけ出る (v0.22.0)。
  *
  * ── ショートコード非対応領域のフォールバック (v0.9.1) ──
  * テーマのポップアップ等、do_shortcode() を通らない場所に書かれた
@@ -66,7 +68,7 @@ function affiros_ai_top_html($post_id, $rank = 1, $title = null) {
  * 見出し差し替え・セールマイクロコピーは the_content フィルタが展開後に適用する。
  */
 add_shortcode('affiros_ai_card', function ($atts) {
-    if (!is_singular('post')) return '';
+    if (!affiros_ai_is_target_singular()) return '';
     $post_id = get_queried_object_id();
     if (!$post_id) return '';
     if (!affiros_ai_tag_allowed($post_id)) return ''; // only_tags の対象外 (v0.21.7)
@@ -105,7 +107,7 @@ add_shortcode('affiros_ai_card', function ($atts) {
  * CTAだけを置ける。セールのマイクロコピーは sale-feed が表示時に差し込む。
  */
 add_shortcode('affiros_ai_buttons', function ($atts) {
-    if (!is_singular('post')) return '';
+    if (!affiros_ai_is_target_singular()) return '';
     $post_id = get_queried_object_id();
     if (!$post_id) return '';
     if (!affiros_ai_tag_allowed($post_id)) return ''; // only_tags の対象外 (v0.21.7)
@@ -135,10 +137,10 @@ add_shortcode('affiros_ai_top', function ($atts) {
         'title' => null, // 未指定なら設定画面の side_heading_suffix を使う
     ], $atts, 'affiros_ai_top');
 
-    // 個別記事ページ以外では絶対に出さない。
+    // 個別ページ（投稿・固定ページ）以外では絶対に出さない。
     // (get_the_ID() のフォールバックはトップ/アーカイブで「一覧最後の記事」の
     //  商品が漏れて表示されるバグになったため撤去。v0.7.2)
-    if (!is_singular('post')) return '';
+    if (!affiros_ai_is_target_singular()) return '';
     $post_id = get_queried_object_id();
     if (!$post_id) return '';
     if (!affiros_ai_tag_allowed($post_id)) return ''; // only_tags の対象外 (v0.21.7)
@@ -168,7 +170,7 @@ add_action('wp_ajax_nopriv_affiros_ai_render_top', 'affiros_ai_ajax_render_top')
 // ── フォールバックJSの読み込み (公開済み記事ページのみ) ──
 
 add_action('wp_enqueue_scripts', function () {
-    if (!is_singular('post')) return;
+    if (!affiros_ai_is_target_singular()) return;
     if (affiros_ai_current_post_hidden()) return; // only_tags の対象外 (v0.21.7)
     wp_enqueue_script(
         'affiros-ai-top-fallback',

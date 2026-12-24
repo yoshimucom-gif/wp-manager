@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Affiros オートインサーター
  * Description: マーカー不要。Claude Haiku が本文から検索キーワードを自動抽出し、Amazon + 楽天から関連商品3件を引っ張って「最初のH2直前」「まとめ直後」の2箇所に比較カードを自動挿入する。ランキング記事は自動判定して除外。既存の affiros-product-inserter とは独立して動作。
- * Version: 0.21.10
+ * Version: 0.22.0
  * Author: Affiros
  * License: GPL v2 or later
  * Text Domain: affiros-auto-inserter
@@ -10,7 +10,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('AFFIROS_AI_VERSION',      '0.21.10');
+define('AFFIROS_AI_VERSION',      '0.22.0');
 define('AFFIROS_AI_PATH',         plugin_dir_path(__FILE__));
 define('AFFIROS_AI_URL',          plugin_dir_url(__FILE__));
 define('AFFIROS_AI_OPTION_KEY',   'affiros_ai_settings');
@@ -88,6 +88,10 @@ function affiros_ai_default_settings() {
         // 物販記事とASP（A8など）の記事が同じカテゴリーに混ざるサイトで、
         // 物販のタグが付いた記事だけに商品を出すためのもの。挿入にも表示にも効く
         'only_tags'              => '',  // カンマ区切り (タグ名 or スラッグ)
+        // 商品を出す固定ページ (v0.22.0)。既定は空 = 固定ページは全部対象外。
+        // 特集ページ・ハブページのように「記事と同じ役割の固定ページ」だけを
+        // ここで名指しすると、そのページでだけショートコードが描かれる。
+        'target_page_ids'        => [],  // 固定ページID配列
         // セール表示 (v0.17.0): セールハブ (ke-ys.co.jp) から日次取得して
         // 開催中セールをボタン直上のマイクロコピーで表示
         'sale_display'           => 'yes',
@@ -127,14 +131,55 @@ function affiros_ai_tag_allowed($post_id, $settings = null) {
     if (!$settings) $settings = affiros_ai_get_settings();
     $tags = array_filter(array_map('trim', explode(',', (string)($settings['only_tags'] ?? ''))));
     if (!$tags) return true;
+    // 固定ページはタグを持てない。設定「商品を出す固定ページ」で名指しされたこと
+    // 自体が許可なので、only_tags では弾かない (v0.22.0)
+    if ($post_id && get_post_type($post_id) === 'page') return true;
     return $post_id ? has_tag($tags, $post_id) : false;
+}
+
+/**
+ * ショートコードを描いてよい投稿タイプ（v0.22.0）
+ *
+ * 投稿に加えて固定ページも「ショートコードが動きうる」投稿タイプにする。
+ * ただし固定ページは既定で全部対象外で、設定「商品を出す固定ページ」で
+ * 名指ししたものだけが対象になる（affiros_ai_post_type_allowed）。
+ *
+ * ★固定ページへの「自動挿入」はしない（inserter.php の transition_post_status と
+ *   月次リフレッシュは投稿だけ）。名指しした固定ページでも、本文に
+ *   ショートコードを書いたときだけ出る。
+ */
+function affiros_ai_shortcode_post_types() {
+    return apply_filters('affiros_ai_shortcode_post_types', ['post', 'page']);
+}
+
+/**
+ * この投稿／固定ページがショートコードの対象か（v0.22.0）
+ *
+ * 投稿は従来どおり全部が対象。固定ページは設定「商品を出す固定ページ」
+ * (target_page_ids) で名指ししたものだけが対象で、既定では1枚も対象にならない。
+ */
+function affiros_ai_post_type_allowed($post_id, $settings = null) {
+    $type = get_post_type($post_id);
+    if ($type === 'post') return true;
+    if ($type !== 'page') return false;
+    if (!$settings) $settings = affiros_ai_get_settings();
+    $ids = array_filter(array_map('intval', (array)($settings['target_page_ids'] ?? [])));
+    return in_array(intval($post_id), $ids, true);
+}
+
+/**
+ * 表示中の個別ページがショートコードの対象か
+ */
+function affiros_ai_is_target_singular() {
+    if (!is_singular(affiros_ai_shortcode_post_types())) return false;
+    return affiros_ai_post_type_allowed(get_queried_object_id());
 }
 
 /**
  * 表示中の個別記事が only_tags の対象外か（フロントの表示を止めるための判定）
  */
 function affiros_ai_current_post_hidden() {
-    if (!is_singular('post')) return false;
+    if (!affiros_ai_is_target_singular()) return false;
     return !affiros_ai_tag_allowed(get_queried_object_id());
 }
 

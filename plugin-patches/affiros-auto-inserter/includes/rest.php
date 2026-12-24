@@ -23,8 +23,10 @@ add_action('rest_api_init', function () {
         'permission_callback' => $perm,
         'callback'            => function (WP_REST_Request $req) {
             $post_id = intval($req->get_param('post_id'));
-            if (!$post_id || get_post_type($post_id) !== 'post') {
-                return new WP_Error('affiros_ai_bad_post', 'post_id が投稿ではありません。', ['status' => 400]);
+            if (!$post_id || !affiros_ai_post_type_allowed($post_id)) {
+                return new WP_Error('affiros_ai_bad_post',
+                    'post_id が投稿でも、設定「商品を出す固定ページ」で選んだ固定ページでもありません。',
+                    ['status' => 400]);
             }
             @set_time_limit(120);
             // 管理画面の「適用」と同じ（キーワードと商品を取り直す）
@@ -42,8 +44,10 @@ add_action('rest_api_init', function () {
         'callback'            => function (WP_REST_Request $req) {
             $post_id = intval($req->get_param('post_id'));
             $post = $post_id ? get_post($post_id) : null;
-            if (!$post || $post->post_type !== 'post') {
-                return new WP_Error('affiros_ai_bad_post', 'post_id が投稿ではありません。', ['status' => 400]);
+            if (!$post || !affiros_ai_post_type_allowed($post_id)) {
+                return new WP_Error('affiros_ai_bad_post',
+                    'post_id が投稿でも、設定「商品を出す固定ページ」で選んだ固定ページでもありません。',
+                    ['status' => 400]);
             }
             $settings = affiros_ai_get_settings();
             $content = (string) $post->post_content;

@@ -51,6 +51,7 @@ function affiros_ai_sanitize_settings($input) {
     $output['exclude_category_ids'] = array_values(array_filter(array_map('intval', (array)($input['exclude_category_ids'] ?? []))));
     $output['exclude_tags']         = sanitize_text_field($input['exclude_tags'] ?? '');
     $output['only_tags']            = sanitize_text_field($input['only_tags'] ?? '');
+    $output['target_page_ids']      = array_values(array_filter(array_map('intval', (array)($input['target_page_ids'] ?? []))));
 
     $output['auto_on_publish']        = ($input['auto_on_publish'] ?? 'no') === 'yes' ? 'yes' : 'no';
     $output['monthly_refresh']        = ($input['monthly_refresh'] ?? 'no') === 'yes' ? 'yes' : 'no';
@@ -239,6 +240,32 @@ function affiros_ai_render_settings_page() {
                     <td>
                         <input type="text" name="<?php echo AFFIROS_AI_OPTION_KEY; ?>[only_tags]" value="<?php echo esc_attr($settings['only_tags'] ?? ''); ?>" class="regular-text" placeholder="例: おすすめ">
                         <p class="description">カンマ区切りでタグ名またはスラッグ。入れると、そのタグが付いた記事にだけ商品を出す（挿入も、サイドバー・記事内カード・ボタン・ポップアップ・セール表示も）。空なら全記事。<br>物販の記事とASP（A8など）の記事が同じカテゴリーに混ざるサイトで、ASPの記事にAmazon・楽天の商品を出さないために使う。</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th>商品を出す固定ページ</th>
+                    <td>
+                        <?php
+                        $target_pages = array_map('intval', (array)($settings['target_page_ids'] ?? []));
+                        $pages = get_pages(['sort_column' => 'menu_order,post_title', 'post_status' => 'publish,draft,future']);
+                        if (!$pages) {
+                            echo '<p class="description">固定ページがありません。</p>';
+                        } else {
+                            echo '<div style="max-height:240px;overflow:auto;border:1px solid #ddd;padding:8px 10px;background:#fff;max-width:640px">';
+                            foreach ($pages as $pg) {
+                                printf(
+                                    '<label style="display:block;margin:0 0 4px"><input type="checkbox" name="%s[target_page_ids][]" value="%d" %s> %s <span style="color:#999">/%s/</span></label>',
+                                    esc_attr(AFFIROS_AI_OPTION_KEY),
+                                    $pg->ID,
+                                    checked(in_array($pg->ID, $target_pages, true), true, false),
+                                    esc_html($pg->post_title),
+                                    esc_html($pg->post_name)
+                                );
+                            }
+                            echo '</div>';
+                        }
+                        ?>
+                        <p class="description"><strong>固定ページは既定で全部対象外です。</strong>特集ページ・ハブページのように「記事と同じ役割の固定ページ」だけをここで選ぶ。<br>選んだページでも、<strong>本文に <code>[affiros_ai_card]</code> か <code>[affiros_ai_buttons]</code> を書いたところにだけ</strong>出る（記事のような自動挿入はしない）。商品は管理画面の「適用」か REST <code>/affiros-ai/v1/apply</code> で取る。</p>
                     </td>
                 </tr>
             </table>
