@@ -6424,7 +6424,7 @@ PLUGIN_DOWNLOADS = {
     'thesale-schedule': {'file': 'thesale-schedule-1.8.11.zip', 'name': 'THE SALE セール日程表示', 'version': '1.8.11'},
     'thesale-brand-items': {'file': 'thesale-brand-items-1.0.8.zip', 'name': 'THE SALE ブランド商品カード', 'version': '1.0.8'},
     'mikata-seminar-feed': {'file': 'mikata-seminar-feed-1.0.0.zip', 'name': 'ミカタセミナー新着', 'version': '1.0.0'},
-    'kurabe-db': {'file': 'kurabe-db-1.9.5.zip', 'name': '100均くらべ 比較データ表示', 'version': '1.9.5'},
+    'kurabe-db': {'file': 'kurabe-db-1.9.6.zip', 'name': '100均くらべ 比較データ表示', 'version': '1.9.6'},
     'interior-finder': {'file': 'interior-finder-1.1.0.zip', 'name': 'インテリアグッズLab 条件で探す', 'version': '1.1.0'},
     'suit-kurabe-db': {'file': 'suit-kurabe-db-1.5.8.zip', 'name': 'スーツくらべ 比較データ表示', 'version': '1.5.8'},
     'catalog-kurabe-db': {'file': 'catalog-kurabe-db-1.2.27.zip', 'name': 'カタログギフトくらべ 比較データ表示', 'version': '1.2.27'},
